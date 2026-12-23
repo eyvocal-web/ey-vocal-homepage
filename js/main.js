@@ -155,7 +155,8 @@
     });
     initNav();
     initFloatingContact();
-    initReviewMore();
+    initReviews();
+    initInquiry();
 
     var yearEl = document.getElementById('current-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -211,6 +212,7 @@
       const control = event.target instanceof Element && event.target.closest('a[href], button');
       if (!control) return;
       const href = control.getAttribute('href') || '';
+      if (event.defaultPrevented && href.startsWith('https://open.kakao.com/')) return;
       const section = sectionOf(control);
       const target = clickTarget(control);
       const meta = sectionTracking && target ? {target: target} : null;
@@ -419,7 +421,7 @@
     function closeMenu() {
       if (!menu.hidden) setOpen(false, false);
     }
-    const desktop = window.matchMedia('(min-width: 1069px)');
+    const desktop = window.matchMedia('(min-width: 781px)');
     function closeOnDesktop(event) {
       if (event.matches) closeMenu();
     }
@@ -429,17 +431,188 @@
     window.addEventListener('pagehide', closeMenu);
   }
 
-  function initReviewMore() {
-    const reviews = document.querySelector('.ey-reviews');
-    const more = document.querySelector('.review-more');
-    if (!reviews || !more) return;
-    const collapsedLabel = more.textContent;
-    reviews.classList.add('reviews-collapsed');
-    more.hidden = false;
-    more.addEventListener('click', function () {
-      const collapsed = reviews.classList.toggle('reviews-collapsed');
-      more.setAttribute('aria-expanded', String(!collapsed));
-      more.textContent = collapsed ? collapsedLabel : '추가 리뷰 접기';
+  function initReviews() {
+    const lead = document.getElementById('featured-voice');
+    const grid = document.getElementById('review-grid');
+    const pager = document.querySelector('.voice-pager');
+    const view = document.querySelector('.voice-view');
+    if (!lead || !grid) return;
+    const stories = Array.from(document.querySelectorAll('[data-review]'));
+    const count = stories.length;
+    let index = 0;
+    if (pager && count > 1 && lead.replaceChildren && grid.replaceChildren) {
+      const label = pager.querySelector('.voice-count');
+      pager.querySelectorAll('[data-step]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          index = (index + Number(button.dataset.step) + count) % count;
+          lead.replaceChildren(stories[index]);
+          grid.replaceChildren(...stories.filter(function (_, i) { return i !== index; }));
+          label.textContent = (index + 1) + ' / ' + count;
+        });
+      });
+      pager.hidden = false;
+    }
+
+    // Keep the original image links usable even without script or native dialog support.
+    if (!view || typeof view.showModal !== 'function') return;
+    const scroll = view.querySelector('.voice-scroll');
+    const image = view.querySelector('img');
+    const heading = view.querySelector('h2');
+    const close = view.querySelector('.voice-close');
+    const zoom = view.querySelector('.voice-zoom');
+    let opener;
+    function setSize(large) {
+      scroll.classList.toggle('is-large', large);
+      zoom.setAttribute('aria-pressed', String(large));
+      zoom.textContent = large ? '화면에 맞추기' : '크게 보기';
+      scroll.scrollTop = 0;
+      scroll.scrollLeft = 0;
+    }
+    document.querySelectorAll('.voice-source').forEach(function (source) {
+      const story = stories.find(function (entry) {
+        return entry.querySelector('.voice-source').getAttribute('href') === source.getAttribute('href');
+      });
+      if (!story) return;
+      source.setAttribute('aria-haspopup', 'dialog');
+      source.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        opener = source;
+        heading.textContent = story.querySelector('.voice-topic').textContent;
+        image.alt = '네이버 리뷰 원본. ' + story.querySelector('blockquote').innerText;
+        image.src = source.href;
+        view.showModal();
+        event.preventDefault();
+        setSize(false);
+      });
+    });
+    close.addEventListener('click', function () { view.close(); });
+    zoom.addEventListener('click', function () {
+      setSize(!scroll.classList.contains('is-large'));
+    });
+    view.addEventListener('click', function (event) {
+      if (event.target !== view) return;
+      const box = view.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) view.close();
+    });
+    view.addEventListener('close', function () {
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+  }
+
+  function initInquiry() {
+    const sheet = document.querySelector('.ask');
+    if (!sheet || typeof sheet.showModal !== 'function') return;
+    const direct = sheet.querySelector('.ask-direct');
+    const triggers = document.querySelectorAll('a[data-track][href^="https://open.kakao.com/"]');
+    const field = sheet.querySelector('#ask-message');
+    const slots = sheet.querySelector('.ask-slots');
+    const choices = Array.from(slots.querySelectorAll('input'));
+    const reset = sheet.querySelector('.ask-reset');
+    const help = sheet.querySelector('#ask-help');
+    const status = sheet.querySelector('.ask-status');
+    const action = sheet.querySelector('.ask-copy');
+    const helpText = help.textContent;
+    const directText = direct.textContent;
+    const phrases = [
+      '체험 레슨은 언제 가능할까요?',
+      '평일 낮에 체험 레슨이 가능한 시간이 있을까요?',
+      '평일 퇴근 후에 체험 레슨이 가능한 시간이 있을까요?',
+      '평일 낮이나 퇴근 후에 체험 레슨이 가능한 시간이 있을까요?',
+      '주말에 체험 레슨이 가능한 시간이 있을까요?',
+      '평일 낮이나 주말에 체험 레슨이 가능한 시간이 있을까요?',
+      '평일 퇴근 후나 주말에 체험 레슨이 가능한 시간이 있을까요?',
+      '평일 낮이나 퇴근 후, 주말 중에 체험 레슨이 가능한 시간이 있을까요?'
+    ];
+    let trigger, autoText, busy = false, generation = 0;
+    function resize() {
+      field.style.height = 'auto';
+      field.style.height = Math.min(field.scrollHeight + 3, 320) + 'px';
+    }
+    function refresh() {
+      const custom = field.value !== autoText;
+      slots.disabled = busy || custom;
+      field.readOnly = busy;
+      reset.hidden = !custom;
+      reset.disabled = busy;
+      action.disabled = busy || !field.value.trim();
+      help.textContent = custom ? '직접 고친 문구를 유지하고 있어요.' : helpText;
+    }
+    function clearStatus() {
+      direct.textContent = directText;
+      status.textContent = '';
+    }
+    function draft() {
+      const mask = choices.reduce(function (bits, choice) {
+        return choice.checked ? bits | Number(choice.value) : bits;
+      }, 0);
+      autoText = '안녕하세요! ' + phrases[mask];
+      field.value = autoText;
+      clearStatus();
+      refresh();
+      resize();
+    }
+    triggers.forEach(function (anchor) {
+      anchor.setAttribute('aria-haspopup', 'dialog');
+      anchor.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        trigger = anchor;
+        direct.href = trigger.href;
+        direct.dataset.track = trigger.dataset.track;
+        sheet.dataset.trackSection = sectionOf(trigger) || '';
+        sheet.showModal();
+        event.preventDefault();
+        sheet.scrollTop = 0;
+        if (autoText === undefined) draft();
+        else { clearStatus(); refresh(); resize(); }
+      });
+    });
+    sheet.querySelector('.ask-close').addEventListener('click', function () { sheet.close(); });
+    sheet.addEventListener('click', function (event) {
+      if (event.target !== sheet) return;
+      const r = sheet.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom) sheet.close();
+    });
+    function cancelCopy() { generation++; busy = false; refresh(); }
+    sheet.addEventListener('close', function () {
+      cancelCopy();
+      if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
+    });
+    window.addEventListener('pagehide', cancelCopy);
+    direct.addEventListener('click', cancelCopy);
+    slots.addEventListener('change', draft);
+    field.addEventListener('input', function () { clearStatus(); refresh(); resize(); });
+    reset.addEventListener('click', function () { draft(); field.focus(); });
+    window.addEventListener('resize', function () { if (sheet.open) resize(); });
+
+    action.addEventListener('click', async function () {
+      if (busy || !field.value.trim()) return;
+      const current = ++generation;
+      busy = true;
+      clearStatus();
+      refresh();
+      try {
+        await navigator.clipboard.writeText(field.value.trim());
+      } catch (_) {
+        if (current !== generation || !sheet.open) return;
+        busy = false;
+        refresh();
+        status.textContent = '자동 복사가 안 돼서 문구를 선택했어요. 직접 복사한 뒤 아래에서 카톡을 열어 주세요.';
+        direct.textContent = '카톡 열기';
+        field.focus();
+        field.select();
+        return;
+      }
+      if (current !== generation || !sheet.open) return;
+      busy = false;
+      refresh();
+      status.textContent = '복사했어요. 카톡이 열리지 않으면 아래 버튼을 눌러 주세요.';
+      direct.textContent = '카톡 다시 열기';
+      // Only count an outbound action. Draft text and time choices never enter a URL or event.
+      const target = clickTarget(trigger);
+      logEvent('kakao_click', sectionOf(trigger), sectionTracking && target ? {target: target} : null);
+      window.location.assign(direct.href);
     });
   }
 
@@ -448,14 +621,14 @@
     const actions = document.querySelectorAll('[data-contact-actions]');
     if (!controls.length || !actions.length || !window.IntersectionObserver) return;
 
-    const phone = window.matchMedia('(max-width: 767px)');
+    const phone = window.matchMedia('(max-width: 1068px)');
     const header = document.querySelector('.header-0');
     let observer;
     function observeActions() {
       if (observer) observer.disconnect();
       const visible = new Set();
       // Leave room for the sticky desktop header or the phone's fixed action bar.
-      const topInset = !phone.matches && header ? header.offsetHeight : 0;
+      const topInset = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
       const bottomInset = phone.matches ? 64 : 0;
       observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {

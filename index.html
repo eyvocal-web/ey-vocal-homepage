@@ -18,7 +18,7 @@
   </script>
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#F5F5F7" name="theme-color"/>
+<meta content="#ffffff" name="theme-color"/>
 <title>EY보컬스튜디오 — 이천 1:1 보컬 레슨, 모르면 물어보세요</title>
 <!-- 기본 메타는 '이천 1:1 보컬 레슨' 검색 의도를 한 번에 설명해 첫 노출 문장을 안정적으로 맞춥니다. -->
 <meta content="이천 EY보컬스튜디오의 1:1 취미 보컬 레슨. 상담부터 목소리 진단, 맞춤 커리큘럼, 주간 피드백까지 차근히 이어지는 보컬 수업을 안내합니다." name="description"/>
@@ -27,8 +27,8 @@
   <!-- 구글 서치 콘솔 소유 확인 -->
   <meta name="google-site-verification" content="KOnLuT7sUt6jHoa1Vu4Du2eyJ5z4YwFxqGDX5mAAjcg" />
 <link href="https://www.eyvocal.com/" rel="canonical"/>
+<link as="font" crossorigin="" href="assets/fonts/ey-title-kr.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/PretendardVariable.subset.woff2" rel="preload" type="font/woff2"/>
-<link as="image" fetchpriority="high" imagesizes="(max-width: 734px) calc(100vw - 16px), 480px" imagesrcset="assets/images/reviews/hero-R005-420.webp 420w, assets/images/reviews/hero-R005-840.webp 840w" rel="preload" type="image/webp"/>
 <!-- 공유 카드에서는 클릭 전 신뢰를 만드는 역할이 커서, 제목·설명·이미지를 랜딩 핵심 메시지와 맞춥니다. -->
 <meta content="website" property="og:type"/>
 <meta content="EY보컬스튜디오 — 이천 1:1 보컬 레슨, 모르면 물어보세요" property="og:title"/>
@@ -166,7 +166,7 @@
       "name": "비용은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "레슨비는 상담 때 안내해 드려요. 첫 방문 체험 레슨은 무료라서, 받아 보신 뒤 부담 없이 정하시면 돼요."
+        "text": "정규 레슨은 4회 기준 20만~25만 원이에요. 첫 방문에는 상담을 포함해 50분 동안 무료로 체험해 보고, 등록은 그 뒤에 결정하셔도 돼요."
       }
     }
   ]
@@ -191,82 +191,155 @@
 <div class="ey-page">
 <div class="nav-backdrop" hidden aria-hidden="true"></div>
 <header class="header-0 nav">
-<div class="header-1 nav__inner">
-<a aria-label="EY보컬스튜디오 처음으로" class="header-2" href="#top"><img alt="EY보컬스튜디오" class="header-3" height="225" sizes="101px" src="assets/brand/logo-horizontal-black-871.webp" srcset="assets/brand/logo-horizontal-black-320.webp 320w, assets/brand/logo-horizontal-black-640.webp 640w, assets/brand/logo-horizontal-black-871.webp 871w" width="871"/></a>
-<nav aria-label="메인 메뉴" class="ey-nav header-4">
-<a class="header-6" href="#lesson">수업</a>
-<a class="header-5" href="#reviews">후기</a>
-<a class="header-7" href="#faq">자주 묻는 질문</a>
-<a class="header-8" href="#location">오시는 길</a>
-<a class="header-9" data-track="nav-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약</a>
-</nav>
-<div class="ey-burger"><button aria-controls="mobile-menu" aria-expanded="false" aria-label="메뉴 열기" class="header-11 nav__toggle" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="#161618" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 22 22" width="22"><path class="menu-line menu-line-top" d="M3 7h16"></path><path class="menu-line menu-line-bottom" d="M3 15h16"></path></svg></button><nav aria-label="메인 메뉴" class="header-14 nav__mobile" hidden="" id="mobile-menu"><a class="header-16" href="#lesson">수업</a><a class="header-15" href="#reviews">후기</a><a class="header-17" href="#faq">자주 묻는 질문</a><a class="header-18" href="#location">오시는 길</a><a class="header-19" data-track="nav-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약</a></nav></div>
-</div>
+  <a aria-label="EY보컬스튜디오 처음으로" class="brand" href="#top"><img alt="EY보컬스튜디오" class="header-3" height="225" sizes="(max-width:780px) 134px, 189px" src="assets/brand/logo-horizontal-black-871.webp" srcset="assets/brand/logo-horizontal-black-320.webp 320w, assets/brand/logo-horizontal-black-640.webp 640w, assets/brand/logo-horizontal-black-871.webp 871w" width="871"/></a>
+  <nav aria-label="메인 메뉴" class="ey-nav">
+    <a href="#lesson">레슨 안내</a><a href="#reviews">수강 후기</a><a href="#rooms">수업 공간</a><a href="#location">오시는 길</a>
+    <a class="go-book" data-track="nav-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">네이버 예약<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  </nav>
+  <div class="ey-burger">
+    <a class="review-shortcut" href="#reviews">수강 후기</a>
+    <button aria-controls="mobile-menu" aria-expanded="false" aria-label="메뉴 열기" class="nav__toggle" type="button">
+      <svg aria-hidden="true" fill="none" width="24" height="24" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path class="menu-line menu-line-top" d="M2 8h20"/><path class="menu-line menu-line-bottom" d="M2 16h20"/></svg>
+    </button>
+    <nav aria-label="메인 메뉴" class="nav__mobile" hidden id="mobile-menu">
+      <a href="#lesson">레슨 안내</a><a href="#reviews">수강 후기</a><a href="#rooms">수업 공간</a><a href="#faq">수강료 Q&amp;A</a><a href="#location">오시는 길</a>
+      <a class="go-book" data-track="nav-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">네이버 예약<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    </nav>
+  </div>
 </header>
 <main id="top" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="main"></span>
-<section aria-label="첫 화면" class="ey-hero hero-0" data-track-section="hero">
-<p class="hero-1">이천 1:1 보컬 레슨 · 모르면 물어보세요</p>
-<h1 class="hero-2">처음엔 어땠고, <br class="phone-break"/>지금은 어떤가요?</h1>
-<p class="hero-trial">첫 방문 체험은 무료, 50분이에요.</p>
-<div class="hero-5" data-contact-actions>
-<a class="hero-6" data-track="hero-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a>
-<a class="hero-7" data-track="hero-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
+<section class="ey-hero" aria-label="첫 화면" data-track-section="hero">
+  <div class="intro">
+    <div class="intro-text">
+      <h1>이천 1:1 보컬 레슨</h1>
+      <p class="intro-line">내 목소리를 녹음하고,<br class="phone-break"/> 달라진 소리를 직접 들어 보세요.</p>
+      <p class="fee-line"><span>첫 방문 <strong>50분 무료</strong></span><span>정규 레슨 4회 <strong>20만~25만 원</strong></span></p>
+    </div>
+    <div class="intro-aside">
+<div class="intro-proof" data-proof="R005">
+  <blockquote><span class="voice-line">“처음엔 고음만 올라가면 목 아프고 답답했는데, …</span> <span class="voice-line"><strong>지금은 전보다 엄청 편하게 잘 나와요!</strong>”</span></blockquote>
+  <div class="voice-base">
+    <span><a class="review-index" href="https://m.place.naver.com/place/1435030907/review/visitor" aria-label="네이버에서 EY 방문자 리뷰 목록 보기">네이버 방문자 리뷰</a> 발췌 · 8.22</span>
+    <a href="assets/images/reviews/hero-R005-840.webp" data-track="review-r005" class="voice-source" aria-label="첫 화면의 고음 후기 원본 보기">원본 보기<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.7"/><path d="M13 13l4 4"/></svg></a>
+  </div>
 </div>
-<figure class="hero-review hero-8"><p class="hero-review-label hero-9">네이버 방문자 리뷰</p><a class="hero-10" href="https://m.place.naver.com/place/1435030907/review/visitor">후기 목록 ↗</a><img alt="네이버 방문자 리뷰 캡처: 처음엔 고음에서 목이 아프고 답답했는데 지금은 훨씬 편하게 나온다는 1년 수강 후기" class="hero-11" fetchpriority="high" height="862" sizes="(max-width: 734px) calc(100vw - 16px), 480px" src="assets/images/reviews/hero-R005-840.webp" srcset="assets/images/reviews/hero-R005-420.webp 420w, assets/images/reviews/hero-R005-840.webp 840w" width="840"/><a class="hero-12" href="#reviews">리뷰 더 보기 ↓</a></figure>
+    <div class="actions" data-contact-actions>
+  <a class="action" data-track="hero-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  <a class="link hero-7" data-track="hero-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
+</div>
+  </div>
+  </div>
+  <figure class="studio-scenes">
+    <div class="scene-pair">
+      <div><img fetchpriority="high" src="assets/images/studio/d6-mirror-1536.webp" srcset="assets/images/studio/d6-mirror-768.webp 768w, assets/images/studio/d6-mirror-1536.webp 1536w" sizes="(max-width: 600px) 89vw, (max-width: 1790px) 57vw, 1020px" width="1536" height="1024" alt="거울 앞에서 마이크를 들고 노래하는 뒷모습과 노트북의 녹음 화면"/></div>
+      <div><img alt="마이크 암에 걸린 SM7dB 마이크와 모니터 스피커" class="gear-4" height="1200" decoding="async" sizes="(max-width: 600px) 0px, (max-width: 1790px) 31vw, 550px" src="assets/images/studio/lesson-mic-960.webp" srcset="assets/images/studio/lesson-mic-480.webp 480w, assets/images/studio/lesson-mic-960.webp 960w" width="960"/></div>
+    </div>
+    <figcaption class="photo-line"><a href="#reviews">수강 후기 읽기 ↓</a></figcaption>
+  </figure>
 </section>
-<section aria-labelledby="lesson-title" class="ey-lesson lesson-0" data-track-section="lesson" id="lesson" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="programs"></span><span aria-hidden="true" class="anchor-alias" id="about"></span>
-<h2 class="lesson-1" id="lesson-title">50분 내내, <br class="phone-break"/>한 사람의 목소리만 듣습니다</h2>
-<p class="lesson-2">따라 하라는 말 대신, <br class="phone-break"/>소리가 왜 그렇게 나는지부터 짚어요.</p>
-<div class="trial-card" aria-labelledby="trial-title">
-<h3 id="trial-title">첫 방문 체험 레슨</h3>
-<ul class="trial-facts"><li>무료</li><li>50분(상담 포함)</li><li>준비물 없음<span>편한 차림으로 오시고, 불러보고 싶은 곡이 있다면 알려주세요.</span></li><li>예약을 누르면 네이버 예약 화면으로 이동해요</li></ul>
-<div class="trial-actions" data-contact-actions><a class="lesson-4" data-track="lesson-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a><a class="lesson-5" data-track="lesson-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a></div>
+<section aria-labelledby="reviews-title" class="ey-reviews" data-track-section="reviews" id="reviews" tabindex="-1">
+  <span aria-hidden="true" class="anchor-alias" id="testimonials"></span>
+  <div class="voice-lead">
+    <div class="voices-heading">
+      <p class="ey-cap">네이버 방문자 리뷰 발췌</p>
+      <h2 id="reviews-title">처음엔 어땠고,<br/> 지금은 어떤가요?</h2>
+      <p class="small-note">원본은 이름과 프로필을 가렸어요.</p>
+    </div>
+    <div class="spotlight" role="group" aria-label="네이버 방문자 리뷰 발췌">
+      <div class="voice-pager" hidden="">
+<button aria-controls="featured-voice" aria-label="이전 후기" data-step="-1" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 20 20" width="20"><path d="M12 4l-6 6 6 6"></path></svg></button>
+<span aria-hidden="true" class="voice-count">1 / 7</span>
+<button aria-controls="featured-voice" aria-label="다음 후기" data-step="1" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 20 20" width="20"><path d="M8 4l6 6-6 6"></path></svg></button>
 </div>
-<div class="lesson-3"><a class="lesson-5" href="#process">수업 흐름 보기</a></div>
-<img alt="녹음 책상과 모니터, KRK 모니터 스피커가 있는 레슨실" class="lesson-6" height="960" loading="lazy" sizes="(max-width: 734px) 100vw, (max-width: 1068px) calc(100vw - 72px), 1040px" src="assets/images/studio/lesson-room-1280.webp" srcset="assets/images/studio/lesson-room-640.webp 640w, assets/images/studio/lesson-room-1280.webp 1280w" width="1280"/>
+      <div id="featured-voice" aria-live="polite" aria-atomic="true"><article class="voice" data-review="R016">
+<p class="voice-topic">노래방에서 목이 금방 쉴 때</p>
+<blockquote><span class="voice-line">“노래방에 가면 <b class="voice-before">5곡도 안 돼서</b> <span class="voice-phrase">힘을 다 써버리고</span> <span class="voice-phrase">목이 나가는 문제가 있어서</span> <span class="voice-phrase">학원에 등록했습니다.</span></span> <span class="voice-line"><span class="voice-phrase">지금은 선생님 지도 덕분에</span> <span class="voice-phrase"><strong>10곡도 더 부르고</strong></span> <span class="voice-phrase">고음도 전보다 부드럽게 나갑니다.”</span></span></blockquote>
+<div class="voice-base">
+<span>네이버 영수증 리뷰 · 3.21</span>
+<a aria-label="노래방에서 목이 금방 쉴 때 후기 원본 보기" class="voice-source" data-track="review-r016" href="assets/images/reviews/review-R016-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article></div>
+    </div>
+  </div>
+  <div id="review-grid">
+<article class="voice" data-review="R005">
+<p class="voice-topic">고음이 답답했을 때</p>
+<blockquote><span class="voice-line">“처음엔 고음만 올라가면 목 아프고 답답했는데,</span> <span class="voice-line">쌤이 제 목소리 하나하나 잡아주시면서 찰떡같이 고쳐주신 덕분에</span> <span class="voice-line"><strong>지금은 전보다 엄청 편하게 잘 나와요!</strong>”</span></blockquote>
+<div class="voice-base">
+<span>네이버 영수증 리뷰 · 8.22</span>
+<a aria-label="고음이 답답했을 때 후기 원본 보기" class="voice-source" data-track="review-r005" href="assets/images/reviews/hero-R005-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+<article class="voice" data-review="R003">
+<p class="voice-topic">축가를 부탁받았을 때</p>
+<blockquote><span class="voice-line"><span class="voice-phrase">“평생 노래와 인연이 없었지만</span> <span class="voice-phrase">축가를 부탁받아</span> <span class="voice-phrase">수백번 고민 끝에 용기내서 갔는데,</span></span> <span class="voice-line">친절하시고 열정적이셔서</span> <span class="voice-line"><strong>즐겁게 수업받고 왔어요.</strong>”</span></blockquote>
+<div class="voice-base">
+<span>네이버 예약 리뷰 · 9.9</span>
+<a aria-label="축가를 부탁받았을 때 후기 원본 보기" class="voice-source" data-track="review-r003" href="assets/images/reviews/review-R003-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+<article class="voice" data-review="R010">
+<p class="voice-topic">체험으로 시작한 6개월</p>
+<blockquote><span class="voice-line">“1일체험 해보고 <span class="voice-phrase">선생님 가르치는 실력에 반해서</span></span> <span class="voice-line"><strong>벌써 6개월째 다니고 있네요</strong>ㅎㅎ</span> <span class="voice-line">정말 이해가 잘되게 설명을 잘해주셔서</span> <span class="voice-line">재미있게 잘 다니고있습니다”</span></blockquote>
+<div class="voice-base">
+<span>네이버 영수증 리뷰 · 8.14</span>
+<a aria-label="체험으로 시작한 6개월 후기 원본 보기" class="voice-source" data-track="review-r010" href="assets/images/reviews/review-R010-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+<article class="voice" data-review="R013">
+<p class="voice-topic">버스킹에서 느낀 변화</p>
+<blockquote><span class="voice-line">“다른곳에서 버스킹하면서 <span class="voice-phrase">2년넘게 배워도</span> <span class="voice-phrase">되지 않았던 부분들을</span> <span class="voice-phrase">처음 실습할때부터</span> <span class="voice-phrase">듣고 잡아주셔서</span></span> <span class="voice-line"><strong>친구들이나 버스킹 반응들이 훨씬 더 좋아졌어요</strong>”</span></blockquote>
+<div class="voice-base">
+<span>네이버 영수증 리뷰 · 5.14</span>
+<a aria-label="버스킹에서 느낀 변화 후기 원본 보기" class="voice-source" data-track="review-r013" href="assets/images/reviews/review-R013-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+<article class="voice" data-review="R002">
+<p class="voice-topic">첫 무료 체험을 마치고</p>
+<blockquote><span class="voice-line">“첫방문 체험무료 레슨을 해봤는데</span> <span class="voice-line">정말 세심하게 잘 알려주시고</span> <span class="voice-line"><strong>학생과 소통을 잘하시는것 같습니다</strong></span> <span class="voice-line">정말 재밌고 유익한 시간이었습니다”</span></blockquote>
+<div class="voice-base">
+<span>네이버 예약 리뷰 · 9.13</span>
+<a aria-label="첫 무료 체험을 마치고 후기 원본 보기" class="voice-source" data-track="review-r002" href="assets/images/reviews/review-R002-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+<article class="voice" data-review="R004">
+<p class="voice-topic">1년 전과 비교해 보니</p>
+<blockquote><span class="voice-line">“배운지 1년 가까이 됐는데, 1년전이랑 비교하면</span> <span class="voice-line"><strong>실력 많이 좋아졌다고 생각합니다.</strong></span> <span class="voice-line">선생님 덕분에 잘배우고 있어요!!”</span></blockquote>
+<div class="voice-base">
+<span>네이버 영수증 리뷰 · 8.23</span>
+<a aria-label="1년 전과 비교해 보니 후기 원본 보기" class="voice-source" data-track="review-r004" href="assets/images/reviews/review-R004-840.webp">원본 보기<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewBox="0 0 20 20" width="16"><circle cx="8.5" cy="8.5" r="5.7"></circle><path d="M13 13l4 4"></path></svg></a>
+</div>
+</article>
+  </div>
+  <div class="voices-links">
+    <a class="link" href="https://m.place.naver.com/place/1435030907/review/visitor">네이버에서 후기 전체 보기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+    <a class="link" href="#lesson">무료 체험 알아보기 ↓</a>
+  </div>
 </section>
-<section aria-labelledby="reviews-title" class="ey-reviews reviews-0" data-track-section="reviews" id="reviews" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="testimonials"></span>
-<div class="reviews-1">
-<h2 class="reviews-2" id="reviews-title">다녀 본 분들의 이야기</h2>
-<p class="reviews-3">네이버 방문자 리뷰 화면이에요. <br class="phone-break"/>이름과 프로필만 가렸어요.</p>
-<ul aria-label="네이버 리뷰 키워드" class="reviews-4">
-<li class="reviews-5">선생님이 열정적이에요</li>
-<li class="reviews-6">학생과 소통을 잘해요</li>
-<li class="reviews-7">맞춤 지도를 잘해줘요</li>
-<li class="reviews-8">선생님 실력이 좋아요</li>
-<li class="reviews-9">수업이 체계적이에요</li>
-</ul>
-<div class="reviews-10" id="review-grid">
-<div class="reviews-11">
-<h3 class="reviews-12">오래 다닌 분</h3>
-<img alt="네이버 방문자 리뷰 캡처: 1년 넘게 다니며 처음과 비교해 실력이 확연히 늘었다는 후기" class="reviews-13" height="1278" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R013-840.webp" srcset="assets/images/reviews/review-R013-420.webp 420w, assets/images/reviews/review-R013-840.webp 840w" width="840"/>
+<section class="ey-lesson" aria-labelledby="lesson-title" data-track-section="lesson" id="lesson" tabindex="-1">
+  <span aria-hidden="true" class="anchor-alias" id="programs"></span><span aria-hidden="true" class="anchor-alias" id="about"></span>
+  <figure>
+    <img loading="lazy" src="assets/images/studio/d6-window-1536.webp" srcset="assets/images/studio/d6-window-768.webp 768w, assets/images/studio/d6-window-1536.webp 1536w" sizes="(max-width: 780px) 89vw, (max-width: 1790px) 48vw, 860px" width="1536" height="1024" alt="통창 앞에서 마이크로 노래하는 뒷모습과 옆 모니터의 녹음 트랙"/>
+  </figure>
+  <div>
+    <p class="ey-cap">첫 방문 1:1 체험 레슨</p>
+    <h2 id="lesson-title">같은 한 소절을<br/> 두 번 불러 봅니다.</h2>
+    <p class="desc">처음 부른 소리를 듣고 숨을 쉬는 위치나 발음 한 가지를 바꿔 봅니다. 두 녹음을 나란히 들으면 혼자 연습할 때 무엇을 반복할지 알 수 있어요.</p>
+    <p class="desc">따로 준비할 건 없어요. 불러 보고 싶은 곡이 있다면 알려 주세요.</p>
+    <p class="trial-fact"><strong>첫 방문 무료</strong> · 상담 포함 50분</p>
+    <div class="actions" data-contact-actions>
+  <a class="action" data-track="lesson-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  <a class="link" data-track="lesson-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
 </div>
-<div class="reviews-15">
-<h3 class="reviews-16">체험해 본 분</h3>
-<img alt="네이버 방문자 리뷰 캡처: 1일 체험 뒤 6개월째 다니고 있다는 후기" class="reviews-17" height="622" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R010-840.webp" srcset="assets/images/reviews/review-R010-420.webp 420w, assets/images/reviews/review-R010-840.webp 840w" width="840"/>
-</div>
-<div class="reviews-19">
-<h3 class="reviews-20">축가·목 고민으로 온 분</h3>
-<img alt="네이버 방문자 리뷰 캡처: 축가를 부탁받아 용기 내 체험했다는 후기" class="reviews-21" height="718" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R003-840.webp" srcset="assets/images/reviews/review-R003-420.webp 420w, assets/images/reviews/review-R003-840.webp 840w" width="840"/>
-</div>
-<div class="review-more-wrap"><button class="reviews-24 review-more" type="button" aria-expanded="false" aria-controls="review-additional" hidden>리뷰 더 보기 (3장 더)</button></div>
-<div id="review-additional">
-<img alt="네이버 방문자 리뷰 캡처: 배운 지 1년 가까이 돼 실력이 많이 좋아졌다는 후기" class="reviews-14 review-extra" height="510" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R004-840.webp" srcset="assets/images/reviews/review-R004-420.webp 420w, assets/images/reviews/review-R004-840.webp 840w" width="840"/>
-<img alt="네이버 방문자 리뷰 캡처: 첫 방문 무료 체험이 세심하고 유익했다는 후기" class="reviews-18 review-extra" height="718" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R002-840.webp" srcset="assets/images/reviews/review-R002-420.webp 420w, assets/images/reviews/review-R002-840.webp 840w" width="840"/>
-<img alt="네이버 방문자 리뷰 캡처: 노래방 5곡에 목이 나가던 문제가 10곡 넘게 부를 만큼 좋아졌다는 후기" class="reviews-22 review-extra" height="1086" loading="lazy" sizes="(max-width: 734px) calc(100vw - 24px), (max-width: 1068px) calc((100vw - 96px) / 2), 384px" src="assets/images/reviews/review-R016-840.webp" srcset="assets/images/reviews/review-R016-420.webp 420w, assets/images/reviews/review-R016-840.webp 840w" width="840"/>
-</div>
-</div>
-<div class="reviews-23">
-<a class="reviews-24" href="https://m.place.naver.com/place/1435030907/review/visitor">네이버 리뷰 전체 보기</a>
-</div>
-</div>
+    <p class="small-note">체험 예약은 네이버에서 진행해요. <a href="#process">수업 흐름 보기 ↓</a></p>
+  </div>
 </section>
 <section aria-labelledby="numbers-title" class="ey-numbers numbers-0" data-track-section="numbers">
-<h2 class="numbers-1" id="numbers-title">매달, 꾸준히</h2>
+<h2 class="numbers-1" id="numbers-title">다음 달에도 이어진 레슨</h2>
 <div class="numbers-2">
 <div>
 <p class="numbers-4">88.1%<sup class="numbers-5"><a aria-label="각주 1 보기" class="numbers-6" href="#note-1">1</a></sup></p>
-<p class="numbers-7">최근 12개월 재등록률</p>
+<p class="numbers-7">2025년 10월~2026년 9월 재등록률</p>
 </div>
 <div>
 <p class="numbers-9">93.0%<sup class="numbers-10"><a aria-label="각주 2 보기" class="numbers-11" href="#note-2">2</a></sup></p>
@@ -274,11 +347,11 @@
 </div>
 </div>
 </section>
-<div class="ey-duo">
+<div class="ey-duo" id="rooms" tabindex="-1" role="region" aria-label="수업 공간">
 <section aria-labelledby="gear-title" class="ey-gear gear-0" data-track-section="gear">
 <h2 class="gear-1" id="gear-title">레슨실에서 녹음하고,<br/>바로 들어 봅니다</h2>
-<p class="gear-3">시범은 SM7dB, 학생은 BETA58A로 녹음하고 <br class="phone-break"/>KRK 모니터 스피커로 바로 들려 드려요.</p>
-<img alt="마이크 암에 걸린 SM7dB 마이크와 모니터 스피커" class="gear-4" height="1200" loading="lazy" sizes="(max-width: 734px) 100vw, 440px" src="assets/images/studio/lesson-mic-960.webp" srcset="assets/images/studio/lesson-mic-480.webp 480w, assets/images/studio/lesson-mic-960.webp 960w" width="960"/>
+<p class="gear-3">수업에서 마이크로 녹음한 소리를 <br class="phone-break"/>KRK 모니터 스피커로 바로 들려 드려요.</p>
+<img alt="녹음 책상과 모니터, KRK 모니터 스피커가 있는 레슨실" class="gear-4" height="960" loading="lazy" sizes="(max-width: 734px) 100vw, (max-width: 1068px) calc(100vw - 72px), 1040px" src="assets/images/studio/lesson-room-1280.webp" srcset="assets/images/studio/lesson-room-640.webp 640w, assets/images/studio/lesson-room-1280.webp 1280w" width="1280"/>
 </section>
 <section aria-labelledby="practice-title" class="ey-practice practice-0" data-track-section="practice">
 <h2 class="practice-1" id="practice-title">레슨이 없는 날에도<br/>연습하러 오세요</h2>
@@ -307,57 +380,59 @@
 <div class="process-copy"><h3 class="process-22">주간 피드백</h3><p class="process-23">다음 수업까지 연습할 포인트를 남겨 드려요.</p></div>
 </li>
 </ol>
-<div class="section-cta"><a class="hero-6" data-track="process-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a></div>
+<div class="section-cta"><a class="action" data-track="process-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
 </div>
 </section>
 <section aria-labelledby="faq-title" class="ey-faq faq-0" data-track-section="faq" id="faq" tabindex="-1">
 <div class="faq-1">
-<h2 class="faq-2" id="faq-title">처음 오시기 전,<br/>이런 점이 궁금하셨나요?</h2>
+<div><h2 class="faq-2" id="faq-title">수강료와 자주 묻는 질문</h2>
+<p class="desc">첫 방문은 상담 포함 50분 무료예요.<br/>정규 레슨은 4회 <strong>20만~25만 원</strong>이에요.</p></div>
 <div class="faq-4">
+<details class="faq-5" data-track="faq-9">
+<summary class="faq-6">비용은 어떻게 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<p class="faq-9">정규 레슨은 4회 기준 20만~25만 원이에요. 첫 방문에는 상담을 포함해 50분 동안 무료로 체험해 보고, 등록은 그 뒤에 결정하셔도 돼요.</p>
+</details>
+
 <details class="faq-35" data-track="faq-7">
-<summary class="faq-36">레슨이 없는 날에도 연습할 수 있나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-36">레슨이 없는 날에도 연습할 수 있나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-39">등록 수강생은 레슨이 없는 날에도 언제든 연습실을 이용하실 수 있어요. 집에서 소리 내기 어렵다면 수업에서 정리한 연습을 이어가는 데 활용해 보세요.</p>
 </details>
 <details class="faq-15" data-track="faq-3">
-<summary class="faq-16">레슨 후 혼자 연습할 때는 어떻게 하나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-16">레슨 후 혼자 연습할 때는 어떻게 하나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-19">수업 전후의 녹음을 비교하고, 혼자서도 반복할 수 있도록 연습할 순서와 포인트를 정리해 드려요. 연습하다 헷갈리는 부분은 24시간 언제든 녹음이나 영상으로 보내주세요. 레슨이 없거나 시간이 날 때 확인하고 피드백을 드립니다. 자세한 이용 방법은 체험레슨에서 안내해 드려요.</p>
 </details>
 <details class="faq-30" data-track="faq-6">
-<summary class="faq-31">체험레슨에 무엇을 준비하면 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-31">체험레슨에 무엇을 준비하면 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-34">편한 차림으로 오시고, 불러보고 싶은 곡이 있다면 알려주세요. 녹음 장비는 준비되어 있어요. 방문 전 예약으로 가능한 시간을 먼저 확인해 주세요.</p>
 </details>
 <details class="faq-40" data-track="faq-8">
-<summary class="faq-41">위치와 주차는 어떻게 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-41">위치와 주차는 어떻게 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-44">이천시 어재연로 37, 3층에 있어요. 주차는 창전동 임시공영주차장을 이용하시면 되고, 레슨 시 주차권 발급이 가능합니다. 방문 전 네이버플레이스에서 길찾기와 당일 운영 안내를 확인해 주세요.</p>
 </details>
 <details class="faq-25" data-track="faq-5">
-<summary class="faq-26">등록하기 전에 체험해 볼 수 있나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-26">등록하기 전에 체험해 볼 수 있나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-29">네, 첫 방문 무료 체험레슨을 예약하실 수 있어요. 체험은 50분이며, 현재 목소리와 고민을 살펴보고 무엇을 개선할지 함께 이야기해요. 녹음으로 변화를 확인하고 다음 연습 방향도 안내해 드립니다. 직접 수업을 경험한 뒤 결정하셔도 괜찮아요.</p>
 </details>
 <details class="faq-5" data-track="faq-1">
-<summary class="faq-6">보컬을 처음 배워도 괜찮나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-6">보컬을 처음 배워도 괜찮나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-9">네, 지금 목소리와 노래하는 습관을 확인하는 것부터 시작해요. 기초가 필요하면 호흡과 발성부터, 이미 익숙한 부분이 있으면 다음 단계부터 함께 잡아갑니다. 잘해야 시작할 수 있는 수업은 아니에요.</p>
 </details>
 <details class="faq-20" data-track="faq-4">
-<summary class="faq-21">교대 근무로 매주 일정이 달라도 괜찮나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-21">교대 근무로 매주 일정이 달라도 괜찮나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-24">매주 같은 시간에 오는 고정 일정과, 가능한 시간을 다시 맞추는 유동 일정이 있어요. 유동 일정은 남아 있는 시간 안에서 조율하므로 원하는 시간이 항상 비어 있지는 않을 수 있어요. 생활 패턴에 맞는 방식부터 함께 정해요.</p>
 </details>
 <details class="faq-10" data-track="faq-2">
-<summary class="faq-11">소리를 따라 하기가 어려운데, 어떻게 배우나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
+<summary class="faq-11">소리를 따라 하기가 어려운데, 어떻게 배우나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
 <p class="faq-14">같은 설명도 사람마다 다르게 느낄 수 있어요. 먼저 어디에서 힘이 들어가고 소리가 막히는지 확인하고, 몸을 쓰는 방법부터 익혀요. 그 감각을 발음과 노래로 연결한 뒤 녹음으로 달라진 소리를 함께 들어봅니다.</p>
 </details>
-<details class="faq-5" data-track="faq-9">
-<summary class="faq-6">비용은 어떻게 되나요?<svg aria-hidden="true" fill="none" height="20" stroke="#5E5E64" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 20 20" width="20"><path d="M10 4v12M4 10h12"></path></svg></summary>
-<p class="faq-9">레슨비는 상담 때 안내해 드려요. 첫 방문 체험 레슨은 무료라서, 받아 보신 뒤 부담 없이 정하시면 돼요.</p>
-</details>
-<div class="section-cta"><a class="hero-6" data-track="faq-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a></div>
+<div class="section-cta"><a class="action" data-track="faq-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
 </div>
 </div>
 </section>
 <section aria-labelledby="blog-title" class="ey-blog blog-0" data-track-section="blog" id="blog" tabindex="-1">
 <div class="blog-1">
 <div class="blog-2">
-<h2 class="blog-3" id="blog-title">레슨실에서 자주 나오는 얘기들을,<br/>글로도 만나보세요</h2>
+<h2 class="blog-3" id="blog-title">레슨실에서 자주 나오는 이야기를<br/> 글로도 만나 보세요</h2>
 <p class="blog-5">블로그에서 연습 팁과 레슨 이야기를 확인하실 수 있어요.</p>
 <div class="blog-6">
 <a class="blog-7" href="https://blog.naver.com/eyvocal_">네이버 블로그 보기</a>
@@ -377,22 +452,25 @@
 </section>
 <section aria-labelledby="location-title" class="ey-location location-0" data-track-section="location" id="location" tabindex="-1">
 <h2 class="location-1" id="location-title">오시는 길</h2>
-<p class="location-2">경기도 이천시 어재연로 37, 3층</p>
+<div class="visit-info"><p class="location-2">경기도 이천시 어재연로 37, 3층</p>
 <p class="location-3">주차는 창전동 임시공영주차장<br class="phone-break"/>(이천종합버스터미널 근처)<span class="pc-only"> · </span><br class="phone-break"/>레슨 시 주차권 발급 가능합니다</p>
 <div class="location-4">
 <a class="location-5" href="https://m.place.naver.com/place/1435030907/home">네이버플레이스<span class="pc-only">에서 보기</span></a>
 <a class="location-6" href="https://map.kakao.com/link/to/EY%EB%B3%B4%EC%BB%AC%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4,37.2799164,127.4453474">카카오맵 길찾기</a>
-</div>
+</div></div>
 <img alt="'EY보컬스튜디오 VOCAL STUDIO'가 새겨진 입구 간판" class="location-7" height="960" loading="lazy" sizes="(max-width: 734px) 100vw, 720px" src="assets/images/studio/entrance-sign-1280.webp" srcset="assets/images/studio/entrance-sign-640.webp 640w, assets/images/studio/entrance-sign-1280.webp 1280w" width="1280"/>
 </section>
 <section aria-labelledby="booking-title" class="ey-booking booking-0" data-track-section="booking" id="booking" tabindex="-1"><span aria-hidden="true" class="anchor-alias" id="contact"></span>
+<div class="book-copy">
 <h2 class="booking-1" id="booking-title">체험 레슨으로 <br class="phone-break"/>먼저 만나 보세요</h2>
-<p class="booking-2">첫 방문 체험은 무료, 50분이에요.</p>
-<div class="booking-3" data-contact-actions>
-<a class="booking-4" data-track="booking-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a>
-<a class="booking-5" data-track="booking-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
+<p class="booking-2">첫 방문 50분 무료 체험</p>
+<p class="booking-rate">정규 레슨 4회 <strong>20만~25만 원</strong></p>
+<div class="actions" data-contact-actions>
+  <a class="action" data-track="booking-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기<svg class="arrow" aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.75"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+  <a class="link" data-track="booking-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
 </div>
 <p class="booking-6"><a class="booking-7" href="tel:+82-507-1377-4624">0507-1377-4624</a><span class="pc-only"> · </span><br class="phone-break"/>매일 12:00–22:00 · 설날·추석 연휴 휴무</p>
+</div>
 <img alt="햇빛이 드는 통창 앞 소파 두 개와 유리 테이블, EY 로고가 걸린 대기 공간" class="booking-8" height="960" loading="lazy" sizes="(max-width: 734px) 100vw, (max-width: 1068px) calc(100vw - 72px), 1040px" src="assets/images/studio/lounge-1280.webp" srcset="assets/images/studio/lounge-640.webp 640w, assets/images/studio/lounge-1280.webp 1280w" width="1280"/>
 </section>
 </main>
@@ -412,7 +490,47 @@
 </footer>
 </div>
 <nav class="mobile-contact" aria-label="예약 및 상담" hidden><a class="contact-booking" data-track="bar-booking" href="https://booking.naver.com/booking/13/bizes/1249695/items/6231823">체험 예약하기</a><a class="contact-kakao" data-track="bar-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a></nav>
-<a class="kakao-launch" hidden data-track="floating-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카카오톡 상담</a>
+<a class="kakao-launch" hidden aria-label="카카오톡 상담" data-track="floating-kakao" href="https://open.kakao.com/o/seso1YLg" title="스튜디오 카카오톡 오픈프로필에서 상담하기">카톡<br/>상담</a>
+<dialog class="ask" aria-labelledby="ask-heading" aria-describedby="ask-tip" data-clarity-mask="true">
+  <div class="ask-top">
+    <h2 id="ask-heading">카톡으로 문의하기</h2>
+    <button type="button" class="ask-close" aria-label="문의창 닫기" autofocus>
+      <svg aria-hidden="true" fill="none" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <div class="ask-content">
+    <fieldset class="ask-slots" aria-describedby="ask-help">
+      <legend>편한 시간대 <span>선택 사항</span></legend>
+      <div class="ask-choices">
+        <label><input type="checkbox" value="1" autocomplete="off"/><span>평일 낮</span></label>
+        <label><input type="checkbox" value="2" autocomplete="off"/><span>퇴근 후</span></label>
+        <label><input type="checkbox" value="4" autocomplete="off"/><span>주말</span></label>
+      </div>
+    </fieldset>
+    <div class="ask-label">
+      <label for="ask-message">보낼 문구</label>
+      <button type="button" class="ask-reset" hidden>기본 문구로 되돌리기</button>
+    </div>
+    <textarea id="ask-message" rows="4" spellcheck="false" autocomplete="off" aria-describedby="ask-help" data-clarity-mask="true"></textarea>
+    <p id="ask-help">그대로 쓰거나 직접 고쳐도 돼요.</p>
+    <div class="ask-footer">
+      <p id="ask-tip">카톡이 열리면 입력창에 <strong>붙여넣고 전송</strong>해 주세요.</p>
+      <button type="button" class="ask-copy">문구 복사하고 카톡 열기</button>
+      <p class="ask-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <a class="ask-direct" href="https://open.kakao.com/o/seso1YLg">복사 없이 카톡만 열기</a>
+    </div>
+  </div>
+</dialog>
+<dialog class="voice-view" aria-labelledby="voice-heading">
+  <div class="voice-view-bar">
+    <h2 id="voice-heading">네이버 리뷰 원본</h2>
+    <button type="button" class="voice-close" autofocus>닫기</button>
+  </div>
+  <div class="voice-scroll" tabindex="0" role="region" aria-label="후기 원본 이미지">
+    <img alt=""/>
+  </div>
+  <div class="voice-zoom-row"><button type="button" class="voice-zoom" aria-pressed="false">크게 보기</button></div>
+</dialog>
 <script defer="" src="js/app.min.js"></script>
 <script defer="" src="/_vercel/insights/script.js"></script>
 <script defer="" src="/_vercel/speed-insights/script.js"></script>
