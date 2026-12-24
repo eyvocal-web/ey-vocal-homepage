@@ -143,8 +143,9 @@
     } catch (_) { /* Statistics must never affect the page. */ }
   }
 
-  // 외부 의존성을 늘리지 않고도 정적 랜딩의 인터랙션 요구를 충족하려고 단일 IIFE로 수명주기를 닫습니다.
-  document.addEventListener('DOMContentLoaded', init);
+  // This deferred bundle already has the full page. Do not wait for later analytics scripts.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once: true});
+  else init();
 
   function init() {
     initVisit();
@@ -377,25 +378,29 @@
   function initNav() {
     const toggle = document.querySelector('.nav__toggle');
     const menu = document.querySelector('.nav__mobile');
-    if (!toggle || !menu) return;
+    const disclosure = toggle && toggle.closest('details');
+    if (!disclosure || !menu) return;
     const links = Array.from(menu.querySelectorAll('a[href]'));
     const header = toggle.closest('header');
     const backdrop = document.querySelector('.nav-backdrop');
     const content = document.querySelectorAll('main, footer');
 
     function setOpen(open, returnFocus) {
-      menu.hidden = !open;
+      disclosure.open = open;
       if (backdrop) backdrop.hidden = !open;
       content.forEach(function (element) { element.inert = open; });
       document.body.classList.toggle('nav-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
       if (open && links.length) links[0].focus({preventScroll: true});
       if (!open && returnFocus) toggle.focus({preventScroll: true});
     }
-    toggle.addEventListener('click', function () { setOpen(menu.hidden, !menu.hidden); });
+    // The native disclosure works even if the bundle is late or fails to load.
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault();
+      setOpen(!disclosure.open, disclosure.open);
+    });
     header.addEventListener('click', function (event) {
-      if (!menu.hidden && event.target.closest('a[href]') &&
+      if (disclosure.open && event.target.closest('a[href]') &&
           !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         // Unlock the destination before the browser follows its native fragment link.
         setOpen(false, false);
@@ -403,7 +408,7 @@
     });
     if (backdrop) backdrop.addEventListener('click', function () { setOpen(false, true); });
     document.addEventListener('keydown', function (event) {
-      if (menu.hidden) return;
+      if (!disclosure.open) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         setOpen(false, true);
@@ -419,9 +424,24 @@
       }
     });
     function closeMenu() {
-      if (!menu.hidden) setOpen(false, false);
+      if (disclosure.open) setOpen(false, false);
     }
     const desktop = window.matchMedia('(min-width: 781px)');
+    if (disclosure.open) {
+      const target = document.activeElement;
+      const followed = target && target.id && location.hash === '#' + target.id &&
+        links.some(function (link) { return link.hash === location.hash; });
+      setOpen(!followed && !desktop.matches && toggle.getBoundingClientRect().top >= 0, false);
+      // A reload can restore the old top position over a native jump made before this script ran.
+      if (followed && window.scrollY > 0) {
+        window.addEventListener('load', function () {
+          requestAnimationFrame(function () {
+            if (window.scrollY === 0 && document.activeElement === target &&
+                location.hash === '#' + target.id) target.scrollIntoView();
+          });
+        }, {once: true});
+      }
+    }
     function closeOnDesktop(event) {
       if (event.matches) closeMenu();
     }

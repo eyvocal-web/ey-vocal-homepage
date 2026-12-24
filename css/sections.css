@@ -31,7 +31,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .ey-page { max-width: var(--measure); margin-inline: auto; padding: 0 var(--gutter) }
-.ey-page [id] { scroll-margin-top: calc(var(--nav-height) + 12px) }
+html { scroll-padding-top: var(--nav-height) }
+.ey-page [id] { scroll-margin-top: 12px }
 .ey-page section { position: relative; min-width: 0 }
 .ey-page .anchor-alias { position: absolute; top: 0; left: 0; width: 0; height: 0 }
 .ey-page img { width: 100%; object-fit: cover }
@@ -104,10 +105,12 @@ body {
 .nav-backdrop { position: fixed; inset: 0; z-index: 25; background: #10273b59 }
 .nav-open { overflow: hidden }
 .nav-open .mobile-contact, .nav-open .kakao-launch { display: none }
-.nav__toggle { width: 44px; height: 46px; display: grid; place-items: center; margin-right: 0; flex: none }
+.nav__disclosure { flex: none }
+.nav__toggle { width: 44px; height: 46px; display: grid; place-items: center; cursor: pointer; list-style: none }
+.nav__toggle::-webkit-details-marker { display: none }
 .menu-line { transform-origin: 12px 12px }
-.nav__toggle[aria-expanded="true"] .menu-line-top { transform: rotate(45deg) translateY(4px) }
-.nav__toggle[aria-expanded="true"] .menu-line-bottom { transform: rotate(-45deg) translateY(-4px) }
+.nav__disclosure[open] .menu-line-top { transform: rotate(45deg) translateY(4px) }
+.nav__disclosure[open] .menu-line-bottom { transform: rotate(-45deg) translateY(-4px) }
 .nav__mobile {
   position: absolute;
   top: 100%;
@@ -337,7 +340,7 @@ html:has(.voice-view[open]) { overflow: hidden }
   .header-0 .brand img { width: clamp(110px,29.3vw,134px) }
   .ey-page .ey-burger { min-width: 130px; display: flex; gap: 0 8px; font-size: 15px; flex: 1; flex-wrap: nowrap }
   .ey-page .review-shortcut { line-height: 1.25; min-width: 0; overflow-wrap: anywhere }
-  .ey-page [id] { scroll-margin-top: 12px }
+  html { scroll-padding-top: 0 }
   .intro { padding: clamp(30px,7.9vw,46px) 0 clamp(24px,6vw,32px); gap: 21px }
   .ey-page h1 { font-size: clamp(31px,8.96vw,57px) }
   .intro-line { font-size: clamp(17px,4.5vw,21px); margin-top: 13px }
