@@ -456,17 +456,47 @@
     // Keep the original image links usable even without script or native dialog support.
     if (!view || typeof view.showModal !== 'function') return;
     const scroll = view.querySelector('.voice-scroll');
-    const image = view.querySelector('img');
+    const preview = view.querySelector('.voice-preview');
+    const original = view.querySelector('.voice-open');
+    if (!preview || !original || !scroll.replaceChildren) return;
     const heading = view.querySelector('h2');
     const close = view.querySelector('.voice-close');
     const zoom = view.querySelector('.voice-zoom');
-    let opener;
+    let opener, pending, timeout;
     function setSize(large) {
       scroll.classList.toggle('is-large', large);
       zoom.setAttribute('aria-pressed', String(large));
       zoom.textContent = large ? '화면에 맞추기' : '크게 보기';
       scroll.scrollTop = 0;
       scroll.scrollLeft = 0;
+    }
+    // Keep readable text in the dialog until the selected image has dimensions.
+    // A late response from another review must never replace the current one.
+    function loadReview(url, excerpt, backup) {
+      const image = new Image();
+      pending = image;
+      image.alt = '네이버 리뷰 원본. ' + excerpt;
+      image.onload = function () {
+        if (pending !== image || !view.open) return;
+        clearTimeout(timeout);
+        pending = null;
+        scroll.replaceChildren(image);
+        setSize(false);
+        zoom.hidden = false;
+      };
+      function failed() {
+        if (pending !== image || !view.open) return;
+        clearTimeout(timeout);
+        pending = null;
+        if (backup) {
+          loadReview(backup, excerpt);
+        } else {
+          preview.querySelector('p').textContent = '원본을 열 수 없어요. 위 글은 후기 발췌입니다.';
+        }
+      }
+      image.onerror = failed;
+      timeout = setTimeout(failed, 6000);
+      image.src = url;
     }
     document.querySelectorAll('.voice-source').forEach(function (source) {
       const story = stories.find(function (entry) {
@@ -478,11 +508,20 @@
         if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         opener = source;
         heading.textContent = story.querySelector('.voice-topic').textContent;
-        image.alt = '네이버 리뷰 원본. ' + story.querySelector('blockquote').innerText;
-        image.src = source.href;
+        const quote = story.querySelector('blockquote');
+        const excerpt = Array.from(quote.querySelectorAll('.voice-line'), function (line) {
+          return line.textContent.trim();
+        }).join('\n') || quote.textContent.trim();
+        const png = source.href.replace(/-840\.webp$/, '.png');
+        original.href = png;
+        preview.querySelector('blockquote').textContent = excerpt;
+        preview.querySelector('p').textContent = '후기 발췌 · 원본을 불러오는 중이에요.';
+        scroll.replaceChildren(preview);
+        zoom.hidden = true;
+        setSize(false);
         view.showModal();
         event.preventDefault();
-        setSize(false);
+        loadReview(source.href, excerpt, png !== source.href ? png : null);
       });
     });
     close.addEventListener('click', function () { view.close(); });
@@ -496,6 +535,9 @@
           event.clientY < box.top || event.clientY > box.bottom) view.close();
     });
     view.addEventListener('close', function () {
+      if (view.open) return;
+      pending = null;
+      clearTimeout(timeout);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });
     });
   }
