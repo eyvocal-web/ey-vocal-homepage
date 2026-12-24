@@ -527,9 +527,15 @@
     <button type="button" class="voice-close" autofocus>닫기</button>
   </div>
   <div class="voice-scroll" tabindex="0" role="region" aria-label="후기 원본 이미지">
-    <img alt=""/>
+    <div class="voice-preview">
+      <blockquote></blockquote>
+      <p role="status"></p>
+    </div>
   </div>
-  <div class="voice-zoom-row"><button type="button" class="voice-zoom" aria-pressed="false">크게 보기</button></div>
+  <div class="voice-zoom-row">
+    <button type="button" class="voice-zoom" aria-pressed="false" hidden>크게 보기</button>
+    <a class="voice-open" href="assets/images/reviews/hero-R005.png" target="_blank" rel="noopener">새 창에서 원본 보기</a>
+  </div>
 </dialog>
 <script defer="" src="js/app.min.js"></script>
 <script defer="" src="/_vercel/insights/script.js"></script>
